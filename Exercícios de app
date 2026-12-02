@@ -1,1 +1,212 @@
 
+import 'package:material_ui/material_ui.dart';
+
+void main() {
+  runApp(
+    MaterialApp(
+      debugShowCheckedModeBanner: false,
+      theme: ThemeData(
+        colorSchemeSeed: Colors.red,
+        useMaterial3: true,
+        scaffoldBackgroundColor: Color(0xFFFFF8E7),
+      ),
+      home: TelaInicial(),
+    ),
+  );
+}
+
+class TelaInicial extends StatelessWidget {
+  Widget cabecalho() {
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Text(
+          'Taco Fiesta',
+          style: TextStyle(
+            fontSize: 30,
+            fontWeight: FontWeight.bold,
+            color: Colors.red,
+          ),
+        ),
+        SizedBox(height: 8),
+        Text('Sabores do México no seu prato!', style: TextStyle(fontSize: 16)),
+        SizedBox(height: 12),
+        Row(
+          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+          children: [Text('⭐ 4,8 • Comida mexicana'), Text('🕒 18h às 23h')],
+        ),
+      ],
+    );
+  }
+
+  Widget cartaoProduto() {
+    return Card(
+      color: Colors.white,
+      child: Padding(
+        padding: EdgeInsets.all(16),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Center(
+              child: Icon(Icons.lunch_dining, size: 90, color: Colors.red),
+            ),
+            SizedBox(height: 12),
+            Text(
+              'Taco Fiesta Especial',
+              style: TextStyle(fontSize: 22, fontWeight: FontWeight.bold),
+            ),
+            SizedBox(height: 8),
+            Text(
+              'Tortilha crocante com carne temperada, queijo, '
+              'alface, tomate e molho da casa.',
+            ),
+            SizedBox(height: 12),
+            Text(
+              'R\$ 18,90',
+              style: TextStyle(
+                fontSize: 20,
+                fontWeight: FontWeight.bold,
+                color: Colors.red,
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+
+  Widget cartaoInfo(IconData icone, String titulo, String texto) {
+    return Card(
+      color: Color(0xFFFFE8B2),
+      child: Padding(
+        padding: EdgeInsets.all(12),
+        child: Column(
+          children: [
+            Icon(icone, color: Colors.red, size: 30),
+            SizedBox(height: 8),
+            Text(titulo, style: TextStyle(fontWeight: FontWeight.bold)),
+            SizedBox(height: 4),
+            Text(texto, textAlign: TextAlign.center),
+          ],
+        ),
+      ),
+    );
+  }
+
+  Widget linhaInfo() {
+    return Row(
+      children: [
+        Expanded(
+          child: cartaoInfo(
+            Icons.local_fire_department,
+            'Picante',
+            'Molhos à escolha',
+          ),
+        ),
+        Expanded(
+          child: cartaoInfo(
+            Icons.restaurant,
+            'Feito na hora',
+            'Ingredientes frescos',
+          ),
+        ),
+      ],
+    );
+  }
+
+  Widget botaoDetalhes(BuildContext context) {
+    return SizedBox(
+      width: double.infinity,
+      child: ElevatedButton(
+        style: ElevatedButton.styleFrom(
+          backgroundColor: Colors.red,
+          foregroundColor: Colors.white,
+          padding: EdgeInsets.all(16),
+        ),
+        onPressed: () {
+          Navigator.push(
+            context,
+            MaterialPageRoute(builder: (context) => TelaDetalhes()),
+          );
+        },
+        child: Text('Ver detalhes do cardápio'),
+      ),
+    );
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: AppBar(
+        title: Text('Taco Fiesta 🌮'),
+        backgroundColor: Colors.red,
+        foregroundColor: Colors.white,
+      ),
+      body: SingleChildScrollView(
+        child: Padding(
+          padding: EdgeInsets.all(16),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              cabecalho(),
+              SizedBox(height: 20),
+              cartaoProduto(),
+              SizedBox(height: 12),
+              linhaInfo(),
+              SizedBox(height: 12),
+              botaoDetalhes(context),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+class TelaDetalhes extends StatelessWidget {
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: AppBar(
+        title: Text('Nosso cardápio'),
+        backgroundColor: Colors.red,
+        foregroundColor: Colors.white,
+      ),
+      body: Padding(
+        padding: EdgeInsets.all(20),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Text(
+              'Cardápio mexicano',
+              style: TextStyle(fontSize: 26, fontWeight: FontWeight.bold),
+            ),
+            SizedBox(height: 20),
+            Text('🌮 Taco de carne — R\$ 18,90'),
+            SizedBox(height: 12),
+            Text('🧀 Quesadilla de queijo — R\$ 16,90'),
+            SizedBox(height: 12),
+            Text('🌯 Burrito de frango — R\$ 22,90'),
+            SizedBox(height: 12),
+            Text('🥑 Guacamole com nachos — R\$ 14,90'),
+            Spacer(),
+            SizedBox(
+              width: double.infinity,
+              child: ElevatedButton(
+                style: ElevatedButton.styleFrom(
+                  backgroundColor: Colors.red,
+                  foregroundColor: Colors.white,
+                  padding: EdgeInsets.all(16),
+                ),
+                onPressed: () {
+                  Navigator.pop(context);
+                },
+                child: Text('Voltar ao início'),
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}
